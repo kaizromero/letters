@@ -12,7 +12,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', function () {
+        return redirect()->route('letters.index');
+    })->name('dashboard');
 });
 
 Route::middleware('auth')->group(function () {

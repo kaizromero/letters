@@ -14,62 +14,87 @@ export default function EditLetter({ letter }: { letter: Letter }) {
         body: letter.body,
     });
 
+    const inputClass = 'mt-1 block w-full rounded-md border bg-background px-3 py-2';
+
     return (
-        <main className="mx-auto max-w-2xl space-y-6 p-6">
+        <main className="mx-auto w-full max-w-3xl space-y-5 p-4 sm:p-6">
             <Head title="Edit Letter" />
-            <Link href="/letters" className="underline">Back to My Letters</Link>
-            <h1 className="text-2xl font-bold">Edit Letter</h1>
+
+            <header className="space-y-2">
+                <Link href="/letters" className="text-sm underline">
+                    Back to Letters
+                </Link>
+                <h1 className="text-2xl font-semibold">Edit Letter</h1>
+            </header>
 
             <form
-                className="space-y-4"
+                className="space-y-5 rounded-lg border p-4 sm:p-6"
                 onSubmit={(event) => {
                     event.preventDefault();
                     form.patch(`/letters/${letter.id}`);
                 }}
             >
-                <label className="block">
+                <label className="block font-medium">
                     Recipient
                     <input
-                        className="block w-full rounded border p-2"
-                        value={form.data.recipient_name}
-                        onChange={(event) =>
-                            form.setData('recipient_name', event.target.value)
-                        }
                         required
+                        maxLength={255}
+                        className={inputClass}
+                        value={form.data.recipient_name}
+                        onChange={(event) => form.setData('recipient_name', event.target.value)}
                     />
-                    <span className="text-red-600">{form.errors.recipient_name}</span>
+                    {form.errors.recipient_name && (
+                        <span role="alert" className="mt-1 block text-sm text-red-600">
+                            {form.errors.recipient_name}
+                        </span>
+                    )}
                 </label>
 
-                <label className="block">
+                <label className="block font-medium">
                     Title
                     <input
-                        className="block w-full rounded border p-2"
+                        required
+                        maxLength={255}
+                        className={inputClass}
                         value={form.data.title}
                         onChange={(event) => form.setData('title', event.target.value)}
-                        required
                     />
-                    <span className="text-red-600">{form.errors.title}</span>
+                    {form.errors.title && (
+                        <span role="alert" className="mt-1 block text-sm text-red-600">
+                            {form.errors.title}
+                        </span>
+                    )}
                 </label>
 
-                <label className="block">
+                <label className="block font-medium">
                     Message
                     <textarea
-                        className="block w-full rounded border p-2"
-                        rows={6}
+                        required
+                        rows={10}
+                        maxLength={10000}
+                        className={`${inputClass} resize-y font-normal`}
                         value={form.data.body}
                         onChange={(event) => form.setData('body', event.target.value)}
-                        required
                     />
-                    <span className="text-red-600">{form.errors.body}</span>
+                    {form.errors.body && (
+                        <span role="alert" className="mt-1 block text-sm text-red-600">
+                            {form.errors.body}
+                        </span>
+                    )}
                 </label>
 
-                <button
-                    type="submit"
-                    disabled={form.processing}
-                    className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-60"
-                >
-                    {form.processing ? 'Saving…' : 'Save Changes'}
-                </button>
+                <div className="flex flex-wrap justify-end gap-3 border-t pt-4">
+                    <Link href="/letters" className="rounded-md border px-4 py-2">
+                        Cancel
+                    </Link>
+                    <button
+                        type="submit"
+                        disabled={form.processing || !form.isDirty}
+                        className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
+                    >
+                        {form.processing ? 'Saving…' : 'Save Changes'}
+                    </button>
+                </div>
             </form>
         </main>
     );

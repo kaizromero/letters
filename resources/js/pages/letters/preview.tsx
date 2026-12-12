@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import './preview.css';
 
 type Letter = {
     recipient_name: string;
@@ -16,6 +17,22 @@ export default function PreviewLetter({
     return (
         <main className="grid min-h-screen place-items-center bg-[#36221f] p-4 text-[#30231f]">
             <Head title={publicView ? 'May sulat para sa iyo' : `Preview · ${letter.title}`} />
+
+            <div className="letter-snow" aria-hidden="true">
+                {Array.from({ length: 24 }, (_, i) => (
+                    <span
+                        key={i}
+                        style={{
+                            left: `${(i * 37) % 100}%`,
+                            fontSize: `${8 + (i % 5) * 3}px`,
+                            animationDuration: `${12 + (i % 7) * 2}s`,
+                            animationDelay: `-${(i * 2.7) % 24}s`,
+                        }}
+                    >
+                        {i % 3 === 0 ? '❄' : '•'}
+                    </span>
+                ))}
+            </div>
 
             <div className="w-full max-w-xl">
                 {!publicView && (

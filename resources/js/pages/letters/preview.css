@@ -1,0 +1,50 @@
+.letter-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: #fff7e9;
+}
+
+.letter-snow span {
+    position: absolute;
+    top: -2rem;
+    opacity: 0.55;
+    animation: letter-snowfall linear infinite;
+}
+
+@keyframes letter-snowfall {
+    from {
+        transform: translate3d(-1rem, 0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(2rem, calc(100dvh + 4rem), 0) rotate(180deg);
+    }
+}
+
+details[open] > .letter-message {
+    animation: letter-reveal 450ms ease-out both;
+}
+
+@keyframes letter-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .letter-snow {
+        display: none;
+    }
+
+    details[open] > .letter-message {
+        animation: none;
+    }
+}
