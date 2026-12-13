@@ -65,7 +65,10 @@ export default function PreviewLetter({
                     </summary>
 
                     <article className="letter-message border-t border-[#dfc5ac] p-6 font-serif letter-message">
-                        <h1 className="letter-title mb-4">{letter.title}</h1>
+                        {/* <h1 className="letter-title mb-4">{letter.title}</h1> */}
+                        <p className="letter-body mb-3 break-words">
+                            Dear {letter.recipient_name},
+                        </p>
                         <p className="whitespace-pre-wrap break-words leading-relaxed">
                             {letter.body}
                         </p>
