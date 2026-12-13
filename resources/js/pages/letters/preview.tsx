@@ -54,13 +54,13 @@ export default function PreviewLetter({
                         </span>
 
                         <span className="block font-serif text-2xl">
-                            Para kay {letter.recipient_name}
+                            To: {letter.recipient_name}
                         </span>
                         <span className="mt-2 block font-semibold text-[#78352e] group-open:hidden">
-                            Buksan ang sulat
+                            Open the Letter
                         </span>
                         <span className="mt-2 hidden font-semibold text-[#78352e] group-open:block">
-                            Isara ang sulat
+                            Close the letter
                         </span>
                     </summary>
 
