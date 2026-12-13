@@ -1,3 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
+.letter-recipient {
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    font-size: clamp(1.75rem, 6vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.letter-title {
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #78352e;
+}
+
+.letter-message {
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    font-size: clamp(1.3rem, 4.5vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: normal;
+}
 .letter-snow {
     position: fixed;
     inset: 0;

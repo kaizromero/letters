@@ -53,9 +53,9 @@ export default function PreviewLetter({
                             </span>
                         </span>
 
-                        <span className="block font-serif text-2xl">
+                        <h1 className="block font-serif text-2xl">
                             To: {letter.recipient_name}
-                        </span>
+                        </h1>
                         <span className="mt-2 block font-semibold text-[#78352e] group-open:hidden">
                             Open the Letter
                         </span>
@@ -64,8 +64,8 @@ export default function PreviewLetter({
                         </span>
                     </summary>
 
-                    <article className="border-t border-[#dfc5ac] p-6 font-serif">
-                        <h1 className="mb-4 text-2xl">{letter.title}</h1>
+                    <article className="letter-message border-t border-[#dfc5ac] p-6 font-serif letter-message">
+                        <h1 className="letter-title mb-4">{letter.title}</h1>
                         <p className="whitespace-pre-wrap break-words leading-relaxed">
                             {letter.body}
                         </p>
