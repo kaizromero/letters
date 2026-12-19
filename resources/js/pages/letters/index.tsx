@@ -248,6 +248,9 @@ export default function LetterIndex({ letters }: { letters: Letter[] }) {
                 <h2 id="qr-preview-title" className="text-lg font-semibold">
                     Letter QR Code
                 </h2>
+                <h2 id="qr-preview-title" className="text-lg font-semibold">
+                    SCAN ME
+                </h2>
 
                 {qrPreview && (
                     <>
